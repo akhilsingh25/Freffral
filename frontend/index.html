@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Freffral — Find referrals from your LinkedIn network. Scored by confidence.">
+    <title>Freffral — Referral Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="logo">
+                        <div class="logo-icon">⚡</div>
+                        <h1>Freffral</h1>
+                    </div>
+                    <p class="tagline">Find your referral path</p>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">☀️</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="landing" id="nav-landing">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></span>
+                    <span>Home</span>
+                </button>
+                <button class="nav-item" data-view="search" id="nav-search">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></span>
+                    <span>Search</span>
+                </button>
+                <button class="nav-item" data-view="visualize" id="nav-visualize">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><line x1="9.5" y1="7.3" x2="6.5" y2="10.3"/><line x1="14.5" y1="7.3" x2="17.5" y2="10.3"/><line x1="12" y1="8" x2="12" y2="12"/></svg></span>
+                    <span>Visualize</span>
+                </button>
+                <button class="nav-item" data-view="connections" id="nav-connections">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                    <span>Connections</span>
+                </button>
+                <button class="nav-item" data-view="import" id="nav-import">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+                    <span>Import Data</span>
+                </button>
+                <button class="nav-item" data-view="profile" id="nav-profile">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                    <span>Profile</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-stats" id="sidebar-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="stat-connections">—</span>
+                    <span class="stat-label">Connections</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="stat-companies">—</span>
+                    <span class="stat-label">Companies</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <!-- ===== LANDING PAGE ===== -->
+            <section class="view active" id="view-landing">
+                <div class="landing-hero">
+                    <div class="hero-badge">⚡ Powered by your network</div>
+                    <h1 class="hero-title">Your network is <span class="hero-gradient">worth more</span> than you think</h1>
+                    <p class="hero-subtitle">
+                        Every connection is a potential referral. Freffral maps your LinkedIn network,
+                        scores each connection by referral likelihood, and shows you exactly who to ask — at any company.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn-primary btn-lg" onclick="switchView('import')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            Import Your Network
+                        </button>
+                        <button class="btn-secondary btn-lg" onclick="switchView('search')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                            Search Companies
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="landing-stats" id="landing-stats">
+                    <div class="landing-stat-card">
+                        <div class="landing-stat-number" id="land-stat-connections">—</div>
+                        <div class="landing-stat-label">Connections Mapped</div>
+                    </div>
+                    <div class="landing-stat-card">
+                        <div class="landing-stat-number" id="land-stat-companies">—</div>
+                        <div class="landing-stat-label">Companies Covered</div>
+                    </div>
+                    <div class="landing-stat-card">
+                        <div class="landing-stat-number" id="land-stat-l1">—</div>
+                        <div class="landing-stat-label">Direct Contacts</div>
+                    </div>
+                </div>
+
+                <!-- How it works -->
+                <div class="landing-section">
+                    <h2 class="landing-section-title">How it works</h2>
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h3>Export from LinkedIn</h3>
+                            <p>Request your data archive from LinkedIn. Download the Connections CSV — it's free, safe, and takes 10 minutes.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h3>Import & Map</h3>
+                            <p>Upload your CSV. Freffral automatically maps your network, extracts companies, and builds your referral graph.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h3>Search & Score</h3>
+                            <p>Search any company. Each connection gets a 0-100 confidence score based on relationship strength, shared history, and role match.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <h3>Get the Referral</h3>
+                            <p>Reach out to your highest-scoring connections with confidence. You already have the relationship — now use it.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scoring breakdown preview -->
+                <div class="landing-section">
+                    <h2 class="landing-section-title">How we score referrals</h2>
+                    <div class="scoring-grid">
+                        <div class="scoring-item">
+                            <div class="scoring-icon">🔗</div>
+                            <div class="scoring-info">
+                                <strong>Connection Layer</strong>
+                                <span>30% weight</span>
+                            </div>
+                            <p>Direct connections score higher than friends-of-friends</p>
+                        </div>
+                        <div class="scoring-item">
+                            <div class="scoring-icon">🎓</div>
+                            <div class="scoring-info">
+                                <strong>College Overlap</strong>
+                                <span>20% weight</span>
+                            </div>
+                            <p>Shared alma mater builds instant rapport</p>
+                        </div>
+                        <div class="scoring-item">
+                            <div class="scoring-icon">🏢</div>
+                            <div class="scoring-info">
+                                <strong>Company Overlap</strong>
+                                <span>15% weight</span>
+                            </div>
+                            <p>Past coworkers are more likely to refer you</p>
+                        </div>
+                        <div class="scoring-item">
+                            <div class="scoring-icon">💼</div>
+                            <div class="scoring-info">
+                                <strong>Role Relevance</strong>
+                                <span>15% weight</span>
+                            </div>
+                            <p>Similar roles mean better understanding of your fit</p>
+                        </div>
+                        <div class="scoring-item">
+                            <div class="scoring-icon">👥</div>
+                            <div class="scoring-info">
+                                <strong>Mutual Connections</strong>
+                                <span>15% weight</span>
+                            </div>
+                            <p>More shared connections = warmer introduction</p>
+                        </div>
+                        <div class="scoring-item">
+                            <div class="scoring-icon">⏰</div>
+                            <div class="scoring-info">
+                                <strong>Recency</strong>
+                                <span>5% weight</span>
+                            </div>
+                            <p>Recent connections are more engaged</p>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="landing-footer">
+                    <p>Freffral · Private by design. Your data never leaves your machine.</p>
+                </footer>
+            </section>
+
+            <!-- ===== SEARCH VIEW ===== -->
+            <section class="view" id="view-search">
+                <header class="view-header">
+                    <h2>Find Referrals</h2>
+                    <p>Search by company name or paste a job posting URL</p>
+                </header>
+
+                <div class="search-container">
+                    <div class="search-tabs">
+                        <button class="search-tab active" data-tab="company" id="tab-company">Company Search</button>
+                        <button class="search-tab" data-tab="job-url" id="tab-job-url">Job URL Parser</button>
+                    </div>
+
+                    <div class="search-panel active" id="panel-company">
+                        <div class="search-hero">
+                            <div class="search-input-group" style="position: relative;">
+                                <input type="text" id="company-input" placeholder="Search any company... (Ctrl+K)" autocomplete="off" class="search-input-lg">
+                                <input type="text" id="role-input" placeholder="Target role (optional)" autocomplete="off">
+                                <button class="btn-primary" id="btn-search-company">Find Referrers</button>
+                                <div class="company-suggestions" id="company-suggestions" style="display:none;"></div>
+                            </div>
+                        </div>
+                        <div id="search-history" class="search-history"></div>
+
+                        <!-- Quick company cards when empty -->
+                        <div id="popular-companies" class="popular-companies" style="display:none;">
+                            <div class="popular-header" id="popular-header" style="cursor:pointer;">
+                                <div style="display:flex;align-items:center;gap:8px;">
+                                    <svg class="collapse-chevron" id="popular-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;transition:transform 0.2s;"><polyline points="6,9 12,15 18,9"/></svg>
+                                    <h4>Companies in your network</h4>
+                                </div>
+                                <span class="popular-count" id="popular-count"></span>
+                            </div>
+                            <div class="company-cards-grid" id="company-cards-grid"></div>
+                        </div>
+                    </div>
+
+                    <div class="search-panel" id="panel-job-url">
+                        <div class="search-input-group">
+                            <input type="url" id="job-url-input" placeholder="Paste job posting URL (LinkedIn, Lever, Greenhouse...)">
+                            <button class="btn-primary" id="btn-search-url">Find Referrers</button>
+                        </div>
+                        <div class="job-url-hint">
+                            <p>Supported: LinkedIn Jobs, Lever, Greenhouse, Ashby, and most ATS platforms. We auto-extract the company name and role from the job posting.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="score-filter" id="score-filter" style="display:none;">
+                    <span>Min score:</span>
+                    <input type="range" id="score-range" min="0" max="100" value="0" step="5">
+                    <span id="score-range-label">0</span>
+                </div>
+
+                <div class="results-container" id="results-container" style="display: none;">
+                    <div class="results-header">
+                        <div>
+                            <h3 id="results-title">Results</h3>
+                            <span class="results-count" id="results-count"></span>
+                        </div>
+                        <div id="results-sort" style="display:none;">
+                            <select id="sort-select">
+                                <option value="score">Sort by Score</option>
+                                <option value="name">Sort by Name</option>
+                                <option value="layer">Sort by Layer</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="results-list" id="results-list"></div>
+                </div>
+
+                <div class="empty-state" id="search-empty">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </div>
+                    <h3>Import your network to get started</h3>
+                    <p>Upload your LinkedIn connections CSV, then search for referrals at any company.</p>
+                    <button class="btn-secondary" onclick="switchView('import')">Import Connections</button>
+                </div>
+            </section>
+
+            <!-- ===== VISUALIZE VIEW ===== -->
+            <section class="view" id="view-visualize">
+                <header class="view-header">
+                    <h2>Network Graph</h2>
+                    <p>Visualize your connections by company</p>
+                </header>
+                <div class="viz-wip-container">
+                    <div class="viz-wip-card">
+                        <div class="viz-wip-icon">
+                            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="40" cy="15" r="10"/><circle cx="15" cy="50" r="10"/><circle cx="65" cy="50" r="10"/>
+                                <line x1="32" y1="22" x2="20" y2="43"/><line x1="48" y1="22" x2="60" y2="43"/><line x1="25" y1="55" x2="55" y2="55"/>
+                                <circle cx="40" cy="40" r="5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h2>Interactive Network Graph</h2>
+                        <p class="viz-wip-subtitle">Coming soon — a live, explorable map of your referral network</p>
+
+                        <div class="viz-features-grid">
+                            <div class="viz-feature">
+                                <div class="viz-feature-icon">🔗</div>
+                                <div class="viz-feature-text">
+                                    <strong>Force-Directed Graph</strong>
+                                    <p>See how your connections cluster around companies. Pan, zoom, and explore.</p>
+                                </div>
+                                <span class="viz-status in-progress">In Progress</span>
+                            </div>
+                            <div class="viz-feature">
+                                <div class="viz-feature-icon">🛤️</div>
+                                <div class="viz-feature-text">
+                                    <strong>Referral Path Finder</strong>
+                                    <p>Find the shortest path from you to any person at your target company.</p>
+                                </div>
+                                <span class="viz-status planned">Planned</span>
+                            </div>
+                            <div class="viz-feature">
+                                <div class="viz-feature-icon">🔥</div>
+                                <div class="viz-feature-text">
+                                    <strong>Heat Map View</strong>
+                                    <p>Color-coded by referral confidence score. Instantly spot your strongest connections.</p>
+                                </div>
+                                <span class="viz-status planned">Planned</span>
+                            </div>
+                            <div class="viz-feature">
+                                <div class="viz-feature-icon">📊</div>
+                                <div class="viz-feature-text">
+                                    <strong>Company Insights</strong>
+                                    <p>Click any company node to see connection counts, average scores, and key people.</p>
+                                </div>
+                                <span class="viz-status planned">Planned</span>
+                            </div>
+                        </div>
+
+                        <div class="viz-current-state" id="viz-current-state">
+                            <div class="viz-stat-row">
+                                <span>Connections loaded</span>
+                                <span id="viz-stat-connections">—</span>
+                            </div>
+                            <div class="viz-stat-row">
+                                <span>Companies mapped</span>
+                                <span id="viz-stat-companies">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== CONNECTIONS VIEW ===== -->
+            <section class="view" id="view-connections">
+                <header class="view-header">
+                    <h2>Your Network</h2>
+                    <p>All imported connections</p>
+                </header>
+                <div class="connections-filters">
+                    <select id="filter-layer">
+                        <option value="">All Layers</option>
+                        <option value="1">L1 — Direct</option>
+                        <option value="2">L2 — Friend of Friend</option>
+                    </select>
+                    <input type="text" id="filter-company" placeholder="Filter by company...">
+                </div>
+                <div class="connections-list" id="connections-list"></div>
+            </section>
+
+            <!-- ===== IMPORT VIEW ===== -->
+            <section class="view" id="view-import">
+                <header class="view-header">
+                    <h2>Import Data</h2>
+                    <p>Add your LinkedIn connections</p>
+                </header>
+                <div class="import-cards">
+                    <div class="import-card">
+                        <div class="import-card-header">
+                            <span class="import-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9,15 12,12 15,15"/></svg>
+                            </span>
+                            <h3>LinkedIn CSV Export</h3>
+                            <span class="badge badge-safe">Safe & Legal</span>
+                        </div>
+                        <p>Upload your LinkedIn connections CSV file. This is the official LinkedIn data export — safe, legal, and always works.</p>
+                        <ol class="import-steps">
+                            <li>Go to LinkedIn → Settings & Privacy → Data Privacy</li>
+                            <li>Click "Get a copy of your data"</li>
+                            <li>Select "Connections" → Request archive</li>
+                            <li>Wait ~24 hours, download the CSV</li>
+                            <li>Upload it below</li>
+                        </ol>
+                        <div class="upload-zone" id="upload-zone">
+                            <input type="file" id="csv-file" accept=".csv" hidden>
+                            <div class="upload-content">
+                                <div class="upload-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                </div>
+                                <p>Drop CSV here or <button class="link-btn" onclick="document.getElementById('csv-file').click()">browse</button></p>
+                            </div>
+                        </div>
+                        <div id="upload-status" style="display:none;"></div>
+                    </div>
+
+                    <!-- ZIP Upload Card -->
+                    <div class="import-card" id="zip-import-card">
+                        <div class="import-card-header">
+                            <span class="import-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8l2 2 6 3z"/><rect x="9" y="12" width="6" height="4" rx="1"/><path d="M12 12v-3"/></svg>
+                            </span>
+                            <h3>Full LinkedIn Export (ZIP)</h3>
+                            <span class="badge badge-safe">Auto-Profile</span>
+                        </div>
+                        <p>Upload your complete LinkedIn data export ZIP. We auto-extract your <strong>profile, education, work history, skills, and email</strong> to personalize your referral scores.</p>
+
+                        <div class="zip-files-info">
+                            <div class="zip-files-used">
+                                <span class="zip-label used">Used</span>
+                                <span>Profile, Education, Positions, Skills, Email, Certifications</span>
+                            </div>
+                            <div class="zip-files-skip">
+                                <span class="zip-label skip">Skipped</span>
+                                <span>Messages, searches, ads, connections, activity logs</span>
+                            </div>
+                        </div>
+
+                        <div class="upload-zone" id="zip-upload-zone">
+                            <input type="file" id="zip-file" accept=".zip" hidden>
+                            <div class="upload-content">
+                                <div class="upload-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                </div>
+                                <p>Drop <strong>Complete_LinkedInDataExport.zip</strong> here or <button class="link-btn" onclick="document.getElementById('zip-file').click()">browse</button></p>
+                            </div>
+                        </div>
+                        <div id="zip-upload-status" style="display:none;"></div>
+
+                        <div class="quick-import-section">
+                            <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Already extracted? Paste the folder path:</p>
+                            <div style="display:flex;gap:8px;">
+                                <input type="text" id="linkedin-dir-path" placeholder="/Users/.../Complete_LinkedInDataExport..." style="flex:1;font-size:12px;">
+                                <button class="btn-secondary btn-sm" id="btn-import-dir">Import</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PROFILE VIEW ===== -->
+            <section class="view" id="view-profile">
+                <header class="view-header">
+                    <h2>Your Profile</h2>
+                    <p>Set your info for better referral scoring</p>
+                </header>
+
+                <div class="profile-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profile-name">Full Name</label>
+                            <input type="text" id="profile-name" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-email">Email</label>
+                            <input type="email" id="profile-email" placeholder="Your email">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profile-company">Current Company</label>
+                            <input type="text" id="profile-company" placeholder="Where you work now">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-position">Current Position</label>
+                            <input type="text" id="profile-position" placeholder="Your role">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-schools">Schools (comma-separated)</label>
+                        <input type="text" id="profile-schools" placeholder="MIT, Stanford, IIT Delhi...">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-companies">Past Companies (comma-separated)</label>
+                        <input type="text" id="profile-companies" placeholder="Google, Amazon, Startup X...">
+                    </div>
+                    <button class="btn-primary" id="btn-save-profile">Save Profile</button>
+                    <button class="btn-secondary" id="btn-auto-profile" style="margin-top: 8px; width: 100%;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        Auto-fill from LinkedIn Export
+                    </button>
+                    <div id="profile-source" class="profile-source" style="display:none;">
+                        <span class="badge badge-safe">From LinkedIn</span>
+                        <span>Profile auto-populated from your data export</span>
+                    </div>
+                    <div class="profile-status" id="profile-status"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

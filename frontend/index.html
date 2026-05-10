@@ -275,66 +275,65 @@
             <!-- ===== VISUALIZE VIEW ===== -->
             <section class="view" id="view-visualize">
                 <header class="view-header">
-                    <h2>Network Graph</h2>
+                    <h2>My Galaxy</h2>
                     <p>Visualize your connections by company</p>
                 </header>
-                <div class="viz-wip-container">
-                    <div class="viz-wip-card">
-                        <div class="viz-wip-icon">
-                            <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="40" cy="15" r="10"/><circle cx="15" cy="50" r="10"/><circle cx="65" cy="50" r="10"/>
-                                <line x1="32" y1="22" x2="20" y2="43"/><line x1="48" y1="22" x2="60" y2="43"/><line x1="25" y1="55" x2="55" y2="55"/>
-                                <circle cx="40" cy="40" r="5" fill="currentColor"/>
-                            </svg>
-                        </div>
-                        <h2>Interactive Network Graph</h2>
-                        <p class="viz-wip-subtitle">Coming soon — a live, explorable map of your referral network</p>
-
-                        <div class="viz-features-grid">
-                            <div class="viz-feature">
-                                <div class="viz-feature-icon">🔗</div>
-                                <div class="viz-feature-text">
-                                    <strong>Force-Directed Graph</strong>
-                                    <p>See how your connections cluster around companies. Pan, zoom, and explore.</p>
-                                </div>
-                                <span class="viz-status in-progress">In Progress</span>
-                            </div>
-                            <div class="viz-feature">
-                                <div class="viz-feature-icon">🛤️</div>
-                                <div class="viz-feature-text">
-                                    <strong>Referral Path Finder</strong>
-                                    <p>Find the shortest path from you to any person at your target company.</p>
-                                </div>
-                                <span class="viz-status planned">Planned</span>
-                            </div>
-                            <div class="viz-feature">
-                                <div class="viz-feature-icon">🔥</div>
-                                <div class="viz-feature-text">
-                                    <strong>Heat Map View</strong>
-                                    <p>Color-coded by referral confidence score. Instantly spot your strongest connections.</p>
-                                </div>
-                                <span class="viz-status planned">Planned</span>
-                            </div>
-                            <div class="viz-feature">
-                                <div class="viz-feature-icon">📊</div>
-                                <div class="viz-feature-text">
-                                    <strong>Company Insights</strong>
-                                    <p>Click any company node to see connection counts, average scores, and key people.</p>
-                                </div>
-                                <span class="viz-status planned">Planned</span>
-                            </div>
-                        </div>
-
-                        <div class="viz-current-state" id="viz-current-state">
+                <header>
+                    <div class="viz-current-state" id="viz-current-state">
+                        <div style="display: flex;gap: inherit;">
                             <div class="viz-stat-row">
-                                <span>Connections loaded</span>
+                                <span>Connections</span>
                                 <span id="viz-stat-connections">—</span>
                             </div>
                             <div class="viz-stat-row">
-                                <span>Companies mapped</span>
+                                <span>Companies</span>
                                 <span id="viz-stat-companies">—</span>
                             </div>
                         </div>
+                        <div class="viz-controls">
+                            <div class="form-group">
+                                <label for="viz-type-select">Visualization Type</label>
+                                <select id="viz-type-select">
+                                    <option value="graph">Network Graph</option>
+                                    <option value="heatmap">Heat Map</option>
+                                    <option value="charts">Company Charts</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                <div class="viz-wip-container">
+                    <div class="viz-wip-card" id="view-graph">
+                        <div class="viz-feature-icon">🔗</div>
+                        <div class="viz-feature-text">
+                            <strong>Force-Directed Graph</strong>
+                            <p>See how your connections cluster around companies. Pan, zoom, and explore.</p>
+                        </div>
+                        <span class="viz-status in-progress">In Progress</span>
+                    </div>
+                    <div class="viz-wip-card" id="view-path-finder">
+                        <div class="viz-feature-icon">🛤️</div>
+                        <div class="viz-feature-text">
+                            <strong>Referral Path Finder</strong>
+                            <p>Find the shortest path from you to any person at your target company.</p>
+                        </div>
+                        <span class="viz-status planned">Planned</span>
+                    </div>
+                    <div class="viz-wip-card" id="view-heatmap">
+                        <div class="viz-feature-icon">🔥</div>
+                        <div class="viz-feature-text">
+                            <strong>Heat Map View</strong>
+                            <p>Color-coded by referral confidence score. Instantly spot your strongest connections.</p>
+                        </div>
+                        <span class="viz-status planned">Planned</span>
+                    </div>
+                    <div class="viz-wip-card" id="view-charts">
+                        <div class="viz-feature-icon">📊</div>
+                        <div class="viz-feature-text">
+                            <strong>Company Insights</strong>
+                            <p>Click any company node to see connection counts, average scores, and key people.</p>
+                        </div>
+                        <span class="viz-status planned">Planned</span>
                     </div>
                 </div>
             </section>

@@ -99,7 +99,6 @@ document.querySelectorAll('.nav-item').forEach(btn => {
 });
 
 function switchView(view) {
-    console.log('switchView:', view);
     state.currentView = view;
 
     document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
@@ -700,6 +699,27 @@ async function loadStats() {
 // ============================================
 // VISUALIZATION WIP
 // ============================================
+const vizSelect = document.getElementById('viz-type-select');
+
+const layers = {
+    graph: document.getElementById('view-graph'),
+    pathfinder: document.getElementById('view-path-finder'),
+    heatmap: document.getElementById('view-heatmap'),
+    charts: document.getElementById('view-charts')
+};
+
+function selectVizType() {
+    const selectedValue = vizSelect.value;
+    Object.values(layers).forEach(layer => {
+        layer.classList.remove('active');
+    });
+    if (layers[selectedValue]) {
+        layers[selectedValue].classList.add('active');
+    }
+}
+
+// On dropdown change
+vizSelect.addEventListener('change', selectVizType);
 
 async function loadVizStats() {
     try {
@@ -710,6 +730,7 @@ async function loadVizStats() {
         if (connEl) connEl.textContent = data.total_connections;
         if (compEl) compEl.textContent = data.total_companies;
     } catch (e) { /* silent */ }
+    selectVizType();
 }
 
 // ============================================
